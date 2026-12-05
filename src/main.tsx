@@ -37,7 +37,7 @@ function App() {
  const t = copy[uiLang] || copy.en;
  const filtered = useMemo(()=>languages.filter(x=>x[1].toLowerCase().includes(query.toLowerCase())||x[0]===query.toLowerCase()),[query]);
  useEffect(()=>{tg?.ready?.();tg?.expand?.(); document.documentElement.dataset.theme=theme; localStorage.setItem("lc_theme",theme);},[theme]);
- useEffect(()=>{let active=true;const loadProfile=async()=>{try{const response=await (window.__mePromise || fetch("/api/me",{headers:{authorization:"tma "+(tg?.initData||"")}}));if(!response.ok)return;const profile=await response.json();const photo=profile?.photoUrl||profile?.user?.photo_url||telegramUser?.photo_url||"";if(active&&photo)setUserPhoto(photo);}catch{if(active&&telegramUser?.photo_url)setUserPhoto(telegramUser.photo_url);}};loadProfile();return()=>{active=false};},[]);
+ useEffect(()=>{let active=true;const loadProfile=async()=>{try{const response=await (window.__mePromise || fetch("/api/me",{headers:{authorization:"tma "+(tg?.initData||"")}}));if(!response.ok)return;const profile:any=await response.json();const photo=profile?.photoUrl||profile?.user?.photo_url||telegramUser?.photo_url||"";if(active&&photo)setUserPhoto(photo);}catch{if(active&&telegramUser?.photo_url)setUserPhoto(telegramUser.photo_url);}};loadProfile();return()=>{active=false};},[]);
  function launchRecharge(){
   const payload=JSON.stringify({action:"recharge"});
   if(tg?.sendData){tg.sendData(payload);}
