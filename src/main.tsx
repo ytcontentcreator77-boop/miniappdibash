@@ -47,7 +47,7 @@ function App() {
  const isTelegramApp = !!(tg && (tg.initData || /Telegram/i.test(navigator.userAgent)));
  const [userPhoto,setUserPhoto] = useState<string>(telegramUser?.photo_url || "");
  const [history,setHistory] = useState<any[]>(()=>{try{return JSON.parse(localStorage.getItem("lc_history")||"[]")}catch{return[]}});
- const t = { ...(copy[uiLang] || copy.en), ...(extra[uiLang] || extra.en), interfaceLanguage:({en:"Choose the interface language",hi:"ऐप की भाषा चुनें",ne:"एपको भाषा छान्नुहोस्",bn:"অ্যাপের ভাষা বেছে নিন",ur:"ایپ کی زبان منتخب کریں",ru:"Выберите язык приложения",ar:"اختر لغة التطبيق",es:"Elige el idioma de la aplicación",zh:"选择应用语言",ja:"アプリの言語を選択"})[uiLang] || "Choose the interface language" };
+ const t = { ...(copy[uiLang] || copy.en), ...(extra[uiLang] || extra.en), interfaceLanguage:(({en:"Choose the interface language",hi:"ऐप की भाषा चुनें",ne:"एपको भाषा छान्नुहोस्",bn:"অ্যাপের ভাষা বেছে নিন",ur:"ایپ کی زبان منتخب کریں",ru:"Выберите язык приложения",ar:"اختر لغة التطبيق",es:"Elige el idioma de la aplicación",zh:"选择应用语言",ja:"アプリの言語を選択"}) as any)[uiLang] || "Choose the interface language" };
  const filtered = useMemo(()=>languages.filter(x=>x[1].toLowerCase().includes(query.toLowerCase())||x[0]===query.toLowerCase()),[query]);
  useEffect(()=>{tg?.ready?.();tg?.expand?.(); document.documentElement.dataset.theme=theme; localStorage.setItem("lc_theme",theme);},[theme]);
  useEffect(()=>{document.documentElement.dir=(uiLang==="ar"||uiLang==="ur")?"rtl":"ltr";},[uiLang]);
