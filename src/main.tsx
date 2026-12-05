@@ -30,7 +30,7 @@ function App() {
  const [query,setQuery] = useState("");
  const [notice,setNotice] = useState("");
  const telegramUser = tg?.initDataUnsafe?.user || null;
- const isTelegramApp = !!(tg && tg.initData && telegramUser);
+ const isTelegramApp = !!(tg && (tg.initData || /Telegram/i.test(navigator.userAgent)));
  const userPhoto = telegramUser?.photo_url || "";
  const [history,setHistory] = useState<any[]>(()=>{try{return JSON.parse(localStorage.getItem("lc_history")||"[]")}catch{return[]}});
  const t = copy[uiLang] || copy.en;
