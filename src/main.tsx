@@ -78,9 +78,9 @@ function App() {
  <a class="dev-contact" href="https://t.me/devheroo" target="_blank" rel="noreferrer"><span>✉</span><span><b>Contact Developer</b><small>Support · Bug reports · Development</small></span><strong>↗</strong></a>
  <div class="dev-services"><span>APP DEVELOPMENT</span><span>BOT DEVELOPMENT</span><span>TECH SUPPORT</span></div>
  </section>
- <div class="about"><div class="logo large bot-logo"><img src="https://t.me/i/userpic/320/languagetranslator_robot.jpg" alt="Bot profile picture" onError={(e:any)=>{e.currentTarget.style.display="none";e.currentTarget.nextElementSibling.style.display="grid"}}/><span>文</span></div><b>LANGUAGE CONVERTER [ PRO ]</b><small>Version 1.0 · Powered by your existing TBC translation system</small></div></section>}
+ <div class="about"><div class="logo large bot-logo"><img src="https://t.me/i/userpic/320/languagetranslator_robot.jpg" alt="Bot profile picture" onError={(e:any)=>{e.currentTarget.style.display="none";e.currentTarget.nextElementSibling.style.display="grid"}}/><span>文</span></div><b>LANGUAGE CONVERTER [ PRO ]</b></div></section>}
   <dialog id="language-picker" class="picker"><div class="picker-head"><b>Choose target language</b><button onClick={()=>(document.getElementById("language-picker") as HTMLDialogElement | null)?.close()}>✕</button></div><input value={query} onInput={(e:any)=>setQuery(e.currentTarget.value)} placeholder="Search 90+ languages…"/><div class="language-list">{filtered.map(x=><button class={target===x[0]?"selected":""} onClick={()=>{setTarget(x[0]);(document.getElementById("language-picker") as HTMLDialogElement | null)?.close()}}><span>{x[1]}</span><small>{x[0].toUpperCase()}</small>{target===x[0]&&<b>✓</b>}</button>)}</div></dialog>
-  <footer class="app-footer"><span class="footer-brand">LANGUAGE CONVERTER [ PRO ]</span><span class="footer-copy">© 2026 <a href="https://t.me/devheroo" target="_blank" rel="noreferrer">@devheroo</a> · All rights reserved</span><span class="footer-tag">DESIGNED & DEVELOPED BY DIBASH</span></footer>
+  <footer class="app-footer"><span class="footer-brand">LANGUAGE CONVERTER [ PRO ]</span><span class="footer-copy">© 2026 <a href="https://t.me/devheroo" target="_blank" rel="noreferrer">@devheroo</a> · All rights reserved</span></footer>
   </>}
  </main>;
 }
