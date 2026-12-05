@@ -167,3 +167,17 @@ body{background:radial-gradient(ellipse at 50% -10%,#1e5a7a 0,transparent 52%),l
 :root[data-theme="light"] .picker{background:#fff;color:#183247;border-color:#dceaf4}:root[data-theme="light"] .picker>input{background:#f5faff;color:#183247}
 :root[data-theme="light"] .language-list button{color:#23465d;border-color:#e8f0f6}:root[data-theme="light"] .language-list button.selected{background:#eaf7fd;color:#176d9b}
 @media(max-width:390px){.app{padding-left:14px;padding-right:14px}.hero h1{max-width:275px;font-size:30px}.glow{width:70px;height:70px;right:2px;top:31px}.tabs{width:calc(100% - 20px)}.tabs button{font-size:9px}.target-box{padding:13px}.change{padding:9px}}
+
+
+/* Telegram identity header */
+.profile-chip{display:flex;align-items:center;gap:10px;padding:4px 5px 4px 11px;border:1px solid #365c75;border-radius:16px;background:linear-gradient(145deg,#142e44,#0c1c2d);color:#edf7ff;text-align:right;max-width:58%}
+.profile-meta{display:flex;min-width:0;flex-direction:column;gap:3px}
+.profile-meta b{max-width:116px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:800}
+.profile-meta small{max-width:116px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#91aec2;font-size:9px}
+.profile-photo{position:relative;width:42px;height:42px;flex:0 0 42px;overflow:hidden;border:2px solid #82dcf7;border-radius:13px;background:#19425a;box-shadow:0 0 0 3px #64c9f41c}
+.profile-photo img{position:absolute;inset:0;z-index:4;display:block;width:100%;height:100%;object-fit:cover;border-radius:10px}
+.profile-photo .user-avatar-fallback{position:absolute;inset:0;z-index:2;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#b8efff,#67c5ed);color:#06324b;font:800 17px 'Manrope'}
+:root[data-theme="light"] .profile-chip{background:#fff;border-color:#dceaf4;color:#183247;box-shadow:0 5px 18px #31536b0d}
+:root[data-theme="light"] .profile-meta small{color:#71899d}
+:root[data-theme="light"] .profile-photo{border-color:#6cc8ed;background:#e8f7fd;box-shadow:0 0 0 3px #54bce91a}
+@media(max-width:390px){.profile-chip{gap:7px;padding-left:8px}.profile-meta b{max-width:82px;font-size:10px}.profile-meta small{max-width:82px;font-size:8px}.profile-photo{width:39px;height:39px;flex-basis:39px}}
