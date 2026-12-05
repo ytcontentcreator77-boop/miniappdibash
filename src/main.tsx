@@ -1,4 +1,4 @@
-import { h, render } from "preact";
+import { render } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import "./styles.css";
 
@@ -52,14 +52,14 @@ function App() {
     <textarea value={text} onInput={(e:any)=>setText(e.currentTarget.value)} placeholder={t.placeholder} maxLength={4000}/>
     <div class="field-foot"><span>{text.length} / 4000 {t.chars}</span><button onClick={()=>setText("")}>Clear text</button></div>
    </div>
-   <div class="target-box"><div><label>{t.to}</label><b>◎ {targetName}</b></div><button class="change" onClick={()=>{setQuery("");document.getElementById("language-picker")?.showModal()}}>Change language <span>⌄</span></button></div>
+   <div class="target-box"><div><label>{t.to}</label><b>◎ {targetName}</b></div><button class="change" onClick={()=>{setQuery("");(document.getElementById("language-picker") as HTMLDialogElement | null)?.showModal()}}>Change language <span>⌄</span></button></div>
    <button class="primary" onClick={translate} disabled={!text.trim()}> <span>✦</span> {t.translate} <span class="arrow">→</span></button>
    {notice&&<div class="notice" role="status">{notice}</div>}
    <div class="trust">🔒 {t.secure}</div>
   </section>}
   {tab==="history"&&<section class="content"><div class="section-title"><span class="eyebrow">{t.tag}</span><h1>{t.recent}</h1></div>{history.length===0?<div class="empty"><div>◷</div><b>{t.empty}</b><small>Completed translations are also saved by your bot.</small></div>:<div class="history">{history.map((item,i)=><article class="history-item" key={item.created}><div class="hist-top"><span>{new Date(item.created).toLocaleString()}</span><span class="status">Sent to bot</span></div><p>{item.text}</p><small>→ {languages.find(x=>x[0]===item.target)?.[1]||item.target}</small><button onClick={()=>{setText(item.text);setTarget(item.target);setTab("translate")}}>Translate again ↗</button></article>)}</div>}</section>}
   {tab==="settings"&&<section class="content"><div class="section-title"><span class="eyebrow">PREFERENCES</span><h1>{t.settings}</h1></div><div class="setting"><div><b>{t.appLang}</b><small>Choose the interface language</small></div><select value={uiLang} onChange={(e:any)=>{setUiLang(e.currentTarget.value);localStorage.setItem("lc_ui",e.currentTarget.value)}}>{uiLangs.map(x=><option value={x[0]}>{x[1]}</option>)}</select></div><div class="setting"><div><b>{t.target}</b><small>{targetName}</small></div><button onClick={()=>{setQuery("");document.getElementById("language-picker")?.showModal()}}>Choose ↗</button></div><div class="setting"><div><b>Translation history</b><small>{history.length} saved on this device</small></div><button class="danger" onClick={()=>{setHistory([]);localStorage.removeItem("lc_history")}}>{t.clear}</button></div><div class="about"><div class="logo large">文</div><b>LANGUAGE CONVERTER [ PRO ]</b><small>Version 1.0 · Powered by your existing TBC translation system</small></div></section>}
-  <dialog id="language-picker" class="picker"><div class="picker-head"><b>Choose target language</b><button onClick={()=>document.getElementById("language-picker")?.close()}>✕</button></div><input value={query} onInput={(e:any)=>setQuery(e.currentTarget.value)} placeholder="Search 90+ languages…"/><div class="language-list">{filtered.map(x=><button class={target===x[0]?"selected":""} onClick={()=>{setTarget(x[0]);document.getElementById("language-picker")?.close()}}><span>{x[1]}</span><small>{x[0].toUpperCase()}</small>{target===x[0]&&<b>✓</b>}</button>)}</div></dialog>
+  <dialog id="language-picker" class="picker"><div class="picker-head"><b>Choose target language</b><button onClick={()=>(document.getElementById("language-picker") as HTMLDialogElement | null)?.close()}>✕</button></div><input value={query} onInput={(e:any)=>setQuery(e.currentTarget.value)} placeholder="Search 90+ languages…"/><div class="language-list">{filtered.map(x=><button class={target===x[0]?"selected":""} onClick={()=>{setTarget(x[0]);document.getElementById("language-picker")?.close()}}><span>{x[1]}</span><small>{x[0].toUpperCase()}</small>{target===x[0]&&<b>✓</b>}</button>)}</div></dialog>
   <footer>MADE FOR TELEGRAM <span>•</span> DIBASH X MOD</footer>
  </main>;
 }
