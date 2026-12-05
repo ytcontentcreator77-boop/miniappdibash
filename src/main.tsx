@@ -38,7 +38,7 @@ ja:{translateTab:"翻訳",adsTab:"リワード",changeLanguage:"言語を変更"
 function App() {
  const [text,setText] = useState("");
  const [target,setTarget] = useState("en");
- const [uiLang,setUiLang] = useState(()=>{const preferred=(localStorage.getItem("lc_ui") || tg?.initDataUnsafe?.user?.language_code || "en").slice(0,2);return uiLangs.some(x=>x[0]===preferred)?preferred:"en";});
+ const [uiLang,setUiLang] = useState(()=>{const launchLang=(new URLSearchParams(window.location.search).get("lang") || "").slice(0,2);const preferred=(launchLang || tg?.initDataUnsafe?.user?.language_code || localStorage.getItem("lc_ui") || "en").slice(0,2);return uiLangs.some(x=>x[0]===preferred)?preferred:"en";});
  const [tab,setTab] = useState("translate");
  const [query,setQuery] = useState("");
  const [notice,setNotice] = useState("");
