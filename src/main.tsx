@@ -32,7 +32,7 @@ function App() {
  const [theme,setTheme] = useState((localStorage.getItem("lc_theme") || "dark") as "dark" | "light");
  const telegramUser = tg?.initDataUnsafe?.user || null;
  const isTelegramApp = !!(tg && (tg.initData || /Telegram/i.test(navigator.userAgent)));
- const userPhoto = telegramUser?.photo_url || "";
+ const userPhoto = telegramUser?.photo_url || telegramUser?.photoUrl || (telegramUser?.username ? `https://t.me/i/userpic/320/${telegramUser.username}.jpg` : "");
  const [history,setHistory] = useState<any[]>(()=>{try{return JSON.parse(localStorage.getItem("lc_history")||"[]")}catch{return[]}});
  const t = copy[uiLang] || copy.en;
  const filtered = useMemo(()=>languages.filter(x=>x[1].toLowerCase().includes(query.toLowerCase())||x[0]===query.toLowerCase()),[query]);
