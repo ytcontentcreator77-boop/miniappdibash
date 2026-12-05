@@ -29,13 +29,14 @@ function App() {
  const [tab,setTab] = useState("translate");
  const [query,setQuery] = useState("");
  const [notice,setNotice] = useState("");
+ const [theme,setTheme] = useState((localStorage.getItem("lc_theme") || "dark") as "dark" | "light");
  const telegramUser = tg?.initDataUnsafe?.user || null;
  const isTelegramApp = !!(tg && (tg.initData || /Telegram/i.test(navigator.userAgent)));
  const userPhoto = telegramUser?.photo_url || "";
  const [history,setHistory] = useState<any[]>(()=>{try{return JSON.parse(localStorage.getItem("lc_history")||"[]")}catch{return[]}});
  const t = copy[uiLang] || copy.en;
  const filtered = useMemo(()=>languages.filter(x=>x[1].toLowerCase().includes(query.toLowerCase())||x[0]===query.toLowerCase()),[query]);
- useEffect(()=>{tg?.ready?.();tg?.expand?.(); if(tg?.colorScheme)document.documentElement.dataset.theme=tg.colorScheme;},[]);
+ useEffect(()=>{tg?.ready?.();tg?.expand?.(); document.documentElement.dataset.theme=theme; localStorage.setItem("lc_theme",theme);},[theme]);
  function launchRecharge(){
   const payload=JSON.stringify({action:"recharge"});
   if(tg?.sendData){tg.sendData(payload);}
@@ -53,7 +54,7 @@ function App() {
  return <main class="app">
   {!isTelegramApp&&<section class="browser-gate"><div class="gate-mark">文</div><span class="eyebrow">TELEGRAM EXCLUSIVE</span><h1>Open in Telegram</h1><p>LANGUAGE CONVERTER [ PRO ] is available inside Telegram only. Open our official bot to access the translator, your profile and rewards.</p><a class="primary gate-button" href="https://t.me/languagetranslator_robot">Open Telegram Bot <span>↗</span></a><a class="gate-support" href="https://t.me/devheroo">Need support? Contact @devheroo</a><small>© 2026 @devheroo · All rights reserved</small></section>}
   {isTelegramApp&&<>
-  <header class="top"><div class="brand"><div class="logo bot-logo"><img src="https://t.me/i/userpic/320/languagetranslator_robot.jpg" alt="Bot profile picture" onError={(e:any)=>{e.currentTarget.style.display="none";e.currentTarget.nextElementSibling.style.display="grid"}}/><span>文</span></div><div><b>LANGUAGE CONVERTER</b><small>PRO · TELEGRAM EDITION</small></div></div><button class="avatar user-avatar" onClick={()=>setTab("settings")}>{userPhoto?<img src={userPhoto} alt="Your Telegram profile" />:(tg?.initDataUnsafe?.user?.first_name||"U").slice(0,1).toUpperCase()}</button></header>
+  <header class="top"><div class="brand"><div class="logo bot-logo"><img src="https://t.me/i/userpic/320/languagetranslator_robot.jpg" alt="Bot profile picture" onError={(e:any)=>{e.currentTarget.style.display="none";e.currentTarget.nextElementSibling.style.display="grid"}}/><span>文</span></div><div><b>LANGUAGE CONVERTER</b><small>PRO · TELEGRAM EDITION</small></div></div><button class="avatar user-avatar" aria-label="Open profile and settings" onClick={()=>setTab("settings")}>{userPhoto?<img src={userPhoto} alt="Your Telegram profile" onError={(e:any)=>{e.currentTarget.style.display="none";e.currentTarget.nextElementSibling.style.display="grid"}}/>:null}<span class="user-avatar-fallback">{(telegramUser?.first_name||telegramUser?.username||"U").slice(0,1).toUpperCase()}</span></button></header>
   <nav class="tabs"><button class={tab==="translate"?"active":""} onClick={()=>setTab("translate")}>✦ Translate</button><button class={tab==="history"?"active":""} onClick={()=>setTab("history")}>◷ {t.history}</button><button class={tab==="ads"?"active":""} onClick={()=>setTab("ads")}>◉ Ads</button><button class={tab==="settings"?"active":""} onClick={()=>setTab("settings")}>⚙ Settings</button></nav>
   {tab==="translate"&&<section class="content">
    <div class="hero"><span class="eyebrow">{t.tag}</span><h1>{t.title}</h1><p>{t.sub}</p><div class="glow">文 <i>↔</i> A</div></div>
