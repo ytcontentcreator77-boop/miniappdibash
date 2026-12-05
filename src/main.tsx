@@ -2,7 +2,7 @@ import { render } from "preact";
 import { useEffect, useMemo, useState } from "preact/hooks";
 import "./styles.css";
 
-declare global { interface Window { Telegram?: { WebApp?: any } } }
+declare global { interface Window { Telegram?: { WebApp?: any }; __mePromise?: Promise<Response> } }
 
 const tg = window.Telegram?.WebApp;
 const languages = [
@@ -32,11 +32,12 @@ function App() {
  const [theme,setTheme] = useState((localStorage.getItem("lc_theme") || "dark") as "dark" | "light");
  const telegramUser = tg?.initDataUnsafe?.user || null;
  const isTelegramApp = !!(tg && (tg.initData || /Telegram/i.test(navigator.userAgent)));
- const userPhoto = telegramUser?.photo_url || "";
+ const [userPhoto,setUserPhoto] = useState<string>(telegramUser?.photo_url || "");
  const [history,setHistory] = useState<any[]>(()=>{try{return JSON.parse(localStorage.getItem("lc_history")||"[]")}catch{return[]}});
  const t = copy[uiLang] || copy.en;
  const filtered = useMemo(()=>languages.filter(x=>x[1].toLowerCase().includes(query.toLowerCase())||x[0]===query.toLowerCase()),[query]);
  useEffect(()=>{tg?.ready?.();tg?.expand?.(); document.documentElement.dataset.theme=theme; localStorage.setItem("lc_theme",theme);},[theme]);
+ useEffect(()=>{let active=true;const loadProfile=async()=>{try{const response=await (window.__mePromise || fetch("/api/me",{headers:{authorization:"tma "+(tg?.initData||"")}}));if(!response.ok)return;const profile=await response.json();const photo=profile?.photoUrl||profile?.user?.photo_url||telegramUser?.photo_url||"";if(active&&photo)setUserPhoto(photo);}catch{if(active&&telegramUser?.photo_url)setUserPhoto(telegramUser.photo_url);}};loadProfile();return()=>{active=false};},[]);
  function launchRecharge(){
   const payload=JSON.stringify({action:"recharge"});
   if(tg?.sendData){tg.sendData(payload);}
