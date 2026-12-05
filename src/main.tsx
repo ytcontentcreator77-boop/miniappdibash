@@ -29,10 +29,16 @@ function App() {
  const [tab,setTab] = useState("translate");
  const [query,setQuery] = useState("");
  const [notice,setNotice] = useState("");
+ const userPhoto = tg?.initDataUnsafe?.user?.photo_url || "";
  const [history,setHistory] = useState<any[]>(()=>{try{return JSON.parse(localStorage.getItem("lc_history")||"[]")}catch{return[]}});
  const t = copy[uiLang] || copy.en;
  const filtered = useMemo(()=>languages.filter(x=>x[1].toLowerCase().includes(query.toLowerCase())||x[0]===query.toLowerCase()),[query]);
  useEffect(()=>{tg?.ready?.();tg?.expand?.(); if(tg?.colorScheme)document.documentElement.dataset.theme=tg.colorScheme;},[]);
+ function launchRecharge(){
+  const payload=JSON.stringify({action:"recharge"});
+  if(tg?.sendData){tg.sendData(payload);}
+  else {setNotice("Open this Mini App inside Telegram to request a sponsored ad.");}
+ }
  function translate(){
   const value=text.trim(); if(!value){setNotice("Enter text to translate first.");return;}
   const entry={text:value,target,created:Date.now(),status:"sent"};
@@ -43,8 +49,8 @@ function App() {
  }
  const targetName=languages.find(x=>x[0]===target)?.[1]||target;
  return <main class="app">
-  <header class="top"><div class="brand"><div class="logo">文</div><div><b>LANGUAGE CONVERTER</b><small>PRO · TELEGRAM EDITION</small></div></div><button class="avatar" onClick={()=>setTab("settings")}>{(tg?.initDataUnsafe?.user?.first_name||"U").slice(0,1).toUpperCase()}</button></header>
-  <nav class="tabs"><button class={tab==="translate"?"active":""} onClick={()=>setTab("translate")}>✦ Translate</button><button class={tab==="history"?"active":""} onClick={()=>setTab("history")}>◷ {t.history}</button><button class={tab==="settings"?"active":""} onClick={()=>setTab("settings")}>⚙ {t.settings}</button></nav>
+  <header class="top"><div class="brand"><div class="logo bot-logo"><img src="https://t.me/i/userpic/320/languagetranslator_robot.jpg" alt="Bot profile picture" onError={(e:any)=>{e.currentTarget.style.display="none";e.currentTarget.nextElementSibling.style.display="grid"}}/><span>文</span></div><div><b>LANGUAGE CONVERTER</b><small>PRO · TELEGRAM EDITION</small></div></div><button class="avatar user-avatar" onClick={()=>setTab("settings")}>{userPhoto?<img src={userPhoto} alt="Your Telegram profile" />:(tg?.initDataUnsafe?.user?.first_name||"U").slice(0,1).toUpperCase()}</button></header>
+  <nav class="tabs"><button class={tab==="translate"?"active":""} onClick={()=>setTab("translate")}>✦ Translate</button><button class={tab==="history"?"active":""} onClick={()=>setTab("history")}>◷ {t.history}</button><button class={tab==="ads"?"active":""} onClick={()=>setTab("ads")}>◉ Ads</button><button class={tab==="settings"?"active":""} onClick={()=>setTab("settings")}>⚙ Settings</button></nav>
   {tab==="translate"&&<section class="content">
    <div class="hero"><span class="eyebrow">{t.tag}</span><h1>{t.title}</h1><p>{t.sub}</p><div class="glow">文 <i>↔</i> A</div></div>
    <div class="panel">
@@ -58,6 +64,7 @@ function App() {
    <div class="trust">🔒 {t.secure}</div>
   </section>}
   {tab==="history"&&<section class="content"><div class="section-title"><span class="eyebrow">{t.tag}</span><h1>{t.recent}</h1></div>{history.length===0?<div class="empty"><div>◷</div><b>{t.empty}</b><small>Completed translations are also saved by your bot.</small></div>:<div class="history">{history.map((item)=><article class="history-item" key={item.created}><div class="hist-top"><span>{new Date(item.created).toLocaleString()}</span><span class="status">Sent to bot</span></div><p>{item.text}</p><small>→ {languages.find(x=>x[0]===item.target)?.[1]||item.target}</small><button onClick={()=>{setText(item.text);setTarget(item.target);setTab("translate")}}>Translate again ↗</button></article>)}</div>}</section>}
+  {tab==="ads"&&<section class="content ads-page"><div class="section-title"><span class="eyebrow">REWARDS CENTER</span><h1>Watch ads. Earn credits.</h1><p class="ads-subtitle">Support the translator by viewing sponsored ads and collect bonus translation credits.</p></div><div class="ads-hero"><div class="ads-icon">◉</div><span class="ads-kicker">SPONSORED REWARDS</span><h2>More translations, on us.</h2><p>Complete a sponsored ad and pass verification to receive bonus credits in your Telegram account.</p><div class="ads-benefits"><div><b>✦</b><span>Bonus translation credits</span></div><div><b>✓</b><span>Verified ad completion</span></div><div><b>◷</b><span>5-second cooldown between ads</span></div></div><button class="primary ads-cta" onClick={launchRecharge}> <span>▶</span> View sponsored ads <span class="arrow">→</span></button><small class="ads-footnote">Ad availability and reward amounts are controlled by the bot. Verification and credit collection happen securely through Telegram.</small></div><div class="ads-info"><b>How it works</b><ol><li>Tap <strong>View sponsored ads</strong>.</li><li>Complete the sponsored ad and verification.</li><li>Your bonus credits are added to your bot balance.</li><li>Wait 5 seconds before requesting another ad.</li></ol></div></section>}
   {tab==="settings"&&<section class="content"><div class="section-title"><span class="eyebrow">PREFERENCES</span><h1>{t.settings}</h1></div><div class="setting"><div><b>{t.appLang}</b><small>Choose the interface language</small></div><select value={uiLang} onChange={(e:any)=>{setUiLang(e.currentTarget.value);localStorage.setItem("lc_ui",e.currentTarget.value)}}>{uiLangs.map(x=><option value={x[0]}>{x[1]}</option>)}</select></div><div class="setting"><div><b>{t.target}</b><small>{targetName}</small></div><button onClick={()=>{setQuery("");(document.getElementById("language-picker") as HTMLDialogElement | null)?.showModal()}}>Choose ↗</button></div><div class="setting"><div><b>Translation history</b><small>{history.length} saved on this device</small></div><button class="danger" onClick={()=>{setHistory([]);localStorage.removeItem("lc_history")}}>{t.clear}</button></div><section class="developer-card">
  <div class="developer-head"><div class="dev-avatar-wrap"><img class="dev-avatar" src="https://t.me/i/userpic/320/devheroo.jpg" alt="Developer profile picture" onError={(e:any)=>{e.currentTarget.style.display="none";e.currentTarget.nextElementSibling.style.display="grid"}}/><span class="dev-avatar-fallback">D</span><i class="online-dot"></i></div><div class="dev-identity"><span class="dev-kicker">OFFICIAL DEVELOPER</span><b>Dibash</b><a href="https://t.me/devheroo" target="_blank" rel="noreferrer">@devheroo ↗</a></div><span class="verified-mark">✓</span></div>
  <p class="dev-bio">Developer of LANGUAGE CONVERTER [ PRO ]. For app support, bug reports, feature ideas and development enquiries, contact me on Telegram.</p>
@@ -65,7 +72,7 @@ function App() {
  <a class="dev-contact" href="https://t.me/devheroo" target="_blank" rel="noreferrer"><span>✉</span><span><b>Contact Developer</b><small>Support · Bug reports · Development</small></span><strong>↗</strong></a>
  <div class="dev-services"><span>APP DEVELOPMENT</span><span>BOT DEVELOPMENT</span><span>TECH SUPPORT</span></div>
  </section>
- <div class="about"><div class="logo large">文</div><b>LANGUAGE CONVERTER [ PRO ]</b><small>Version 1.0 · Powered by your existing TBC translation system</small></div></section>}
+ <div class="about"><div class="logo large bot-logo"><img src="https://t.me/i/userpic/320/languagetranslator_robot.jpg" alt="Bot profile picture" onError={(e:any)=>{e.currentTarget.style.display="none";e.currentTarget.nextElementSibling.style.display="grid"}}/><span>文</span></div><b>LANGUAGE CONVERTER [ PRO ]</b><small>Version 1.0 · Powered by your existing TBC translation system</small></div></section>}
   <dialog id="language-picker" class="picker"><div class="picker-head"><b>Choose target language</b><button onClick={()=>(document.getElementById("language-picker") as HTMLDialogElement | null)?.close()}>✕</button></div><input value={query} onInput={(e:any)=>setQuery(e.currentTarget.value)} placeholder="Search 90+ languages…"/><div class="language-list">{filtered.map(x=><button class={target===x[0]?"selected":""} onClick={()=>{setTarget(x[0]);(document.getElementById("language-picker") as HTMLDialogElement | null)?.close()}}><span>{x[1]}</span><small>{x[0].toUpperCase()}</small>{target===x[0]&&<b>✓</b>}</button>)}</div></dialog>
   <footer class="app-footer"><span class="footer-brand">LANGUAGE CONVERTER [ PRO ]</span><span class="footer-copy">© 2026 <a href="https://t.me/devheroo" target="_blank" rel="noreferrer">@devheroo</a> · All rights reserved</span><span class="footer-tag">DESIGNED & DEVELOPED BY DIBASH</span></footer>
  </main>;
