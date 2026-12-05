@@ -104,3 +104,66 @@ button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible
 .user-avatar-fallback{position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:linear-gradient(145deg,#63e5d2,#69a9f5);color:#06212b;font-weight:800;font-size:16px;z-index:1}
 .user-avatar img:not([src]),.user-avatar img[src=""]{display:none}
 :root[data-theme="light"] .user-avatar-fallback{background:linear-gradient(145deg,#e1f6ed,#dceaff);color:#245b85}
+
+
+/* Complete premium blue-white inspired interface refresh */
+:root{--bg:#071321;--card:#10243a;--line:#294861;--muted:#9bb2c7;--cyan:#79d9f7;--green:#a5e9ff}
+body{background:radial-gradient(ellipse at 50% -10%,#1e5a7a 0,transparent 52%),linear-gradient(180deg,#071321,#0a1b2d 60%,#071321)}
+.app{max-width:620px;padding-left:18px;padding-right:18px}
+.top{padding:7px 2px 22px}.brand{gap:13px}.brand b{font-size:12px;letter-spacing:1.1px}.brand small{letter-spacing:1.8px}
+.bot-logo{border-radius:16px}.avatar.user-avatar{width:46px;height:46px;flex-basis:46px;border:2px solid #8adcf7;border-radius:50%;box-shadow:0 0 0 4px #69c9f41c,0 6px 18px #0004}
+.user-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;z-index:4;display:block}
+.user-avatar-fallback{position:absolute;inset:0;z-index:2;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#b8edff,#65c4ee);color:#06324b;font-weight:800}
+.tabs{border-radius:17px;background:#0b1c2deF;border-color:#3c607a;padding:6px;box-shadow:0 14px 40px #0008}
+.tabs button{font-size:10px;padding:12px 3px;border-radius:12px}
+.tabs button.active{background:linear-gradient(135deg,#dff7ff,#9bdcf5);color:#07334c;box-shadow:0 3px 12px #4bc1ed30}
+.content{padding-top:14px;gap:16px}.hero{padding:16px 4px 20px;min-height:148px}
+.eyebrow{color:#8fe1fb;letter-spacing:2px}.eyebrow:before{background:#78d7f5}
+.hero h1,.section-title h1{font-family:'DM Sans',sans-serif;font-weight:800;letter-spacing:-1.4px;line-height:1.08}
+.hero p{color:#a7bdcf;line-height:1.7}
+.glow{width:86px;height:86px;right:8px;top:26px;border:1px solid #4c90b3;border-radius:25px;background:linear-gradient(145deg,#1a4a65,#112c44);color:#b4edff;box-shadow:0 8px 28px #0004,0 0 30px #45c2ed22}
+.panel,.target-box,.setting,.history-item,.empty,.developer-card,.ads-hero,.ads-info{border:1px solid #35546d;border-radius:19px;background:linear-gradient(145deg,#142b42,#0e1e30);box-shadow:0 10px 30px #0003}
+.panel{padding:16px}.panel textarea{min-height:160px;font-size:15px;line-height:1.7}
+.field-head label,.target-box label{color:#a8c4d8;letter-spacing:1.6px}.auto{background:#17445d;border:1px solid #397c9e;color:#b5ecff}
+.field-foot{border-color:#29445b;color:#91aabe}.field-foot button{color:#b2e6f8}
+.target-box{padding:15px}.target-box b{font-size:14px}.change{border:1px solid #4a8baa;background:#17435d;color:#c0efff;border-radius:11px}
+.primary{border-radius:14px;background:linear-gradient(105deg,#b6edff,#6dcaf0 55%,#a4e5f8);color:#07334d;box-shadow:0 9px 25px #40bce833;font-weight:800}
+.notice{border-color:#438da0;background:#123b4b;color:#c3f2f6}
+.trust{color:#8da9be}.section-title h1{font-size:30px}
+.empty{border-style:dashed}.empty>div{background:#19445e;color:#b5edff;border-radius:17px}
+.history-item{padding:15px}.history-item button{color:#a7e6fb}
+.setting{padding:15px}.setting select,.setting button{border:1px solid #477c98;background:#173c55;color:#d0f2ff;border-radius:10px}
+.developer-card{background:radial-gradient(ellipse at 100% 0%,#286e8b55,transparent 50%),linear-gradient(145deg,#17364f,#0d1d2e)}
+.dev-avatar,.dev-avatar-fallback{border-radius:17px}.dev-kicker,.dev-identity a{color:#a2e8ff}
+.dev-meta{background:#0b1b2a;border-color:#34566d}.dev-contact{background:#17435b;border-color:#477e99;color:#effaff}
+.dev-services span{background:#12354b;border-color:#3a6178;color:#b8dfed}
+.picker{background:#10243a;border-color:#3b6885}.picker>input{background:#0d2033;border-color:#3b607a}.language-list button.selected{background:#17445e;color:#bceeff}
+.ads-hero{background:radial-gradient(ellipse at 100% 0%,#2b779555,transparent 50%),linear-gradient(145deg,#17364f,#0d1d2e)}
+.ads-icon{background:linear-gradient(145deg,#b8efff,#67c5ed);color:#06324b}.ads-kicker{color:#a4e9ff}.ads-hero h2{color:#f3fbff}.ads-hero>p,.ads-info ol{color:#a8bfd0}.ads-benefits b{background:#194761;color:#b9edff}
+.app-footer .footer-brand{color:#b4d3e4}.app-footer .footer-copy{color:#8ba6ba}.app-footer a{color:#a6e8ff}.app-footer .footer-tag{color:#7896ac}
+.browser-gate{background:radial-gradient(ellipse at 50% 24%,#1d5a7788,transparent 50%),linear-gradient(160deg,#0c1d2e,#071321 72%);border-color:#315a74}
+.browser-gate h1{color:#f2faff}.browser-gate p{color:#a6bdcf}.gate-mark{background:linear-gradient(145deg,#b8efff,#67c5ed);color:#06324b}
+:root[data-theme="light"]{--bg:#f4faff;--card:#fff;--line:#dceaf4;--muted:#71899d;--cyan:#248fc8}
+:root[data-theme="light"] body{background:linear-gradient(180deg,#f5fbff,#edf7fd 65%,#f8fbff)!important;color:#183247}
+:root[data-theme="light"] .brand b,:root[data-theme="light"] .hero h1,:root[data-theme="light"] .section-title h1,:root[data-theme="light"] .setting b,:root[data-theme="light"] .target-box b,:root[data-theme="light"] .history-item p,:root[data-theme="light"] .dev-identity b,:root[data-theme="light"] .ads-hero h2{color:#183247}
+:root[data-theme="light"] .brand small,:root[data-theme="light"] .hero p,:root[data-theme="light"] .setting small,:root[data-theme="light"] .dev-bio,:root[data-theme="light"] .ads-hero>p{color:#71899d}
+:root[data-theme="light"] .tabs{background:#ffffffed;border-color:#dceaf4;box-shadow:0 10px 30px #31536b18}
+:root[data-theme="light"] .tabs button{color:#6d8497}:root[data-theme="light"] .tabs button.active{background:linear-gradient(135deg,#dff4ff,#b9e6fa);color:#15537b}
+:root[data-theme="light"] .eyebrow{color:#278bb9}:root[data-theme="light"] .eyebrow:before{background:#4bb4df}
+:root[data-theme="light"] .glow{border-color:#d5eaf5;background:linear-gradient(145deg,#e8f7ff,#d8effb);color:#237eae;box-shadow:none}
+:root[data-theme="light"] .panel,:root[data-theme="light"] .target-box,:root[data-theme="light"] .setting,:root[data-theme="light"] .history-item,:root[data-theme="light"] .empty,:root[data-theme="light"] .developer-card,:root[data-theme="light"] .ads-hero,:root[data-theme="light"] .ads-info{background:#fff!important;border-color:#dceaf4!important;box-shadow:0 7px 24px #31536b0d!important;color:#183247}
+:root[data-theme="light"] .panel textarea{color:#19374c}:root[data-theme="light"] .panel textarea::placeholder{color:#9aafbf}
+:root[data-theme="light"] .auto{background:#e8f7fd;border-color:#cbeaf8;color:#237ca7}
+:root[data-theme="light"] .field-foot{border-color:#e6eff5;color:#8298a9}
+:root[data-theme="light"] .change,:root[data-theme="light"] .setting select,:root[data-theme="light"] .setting button{background:#eff8fd;border-color:#d3e8f4;color:#246b91}
+:root[data-theme="light"] .dev-meta{background:#f4faff;border-color:#e0edf5}:root[data-theme="light"] .dev-meta b{color:#29485e}
+:root[data-theme="light"] .dev-contact{background:#edf8fe;border-color:#d9edf8;color:#23465d}
+:root[data-theme="light"] .dev-services span{background:#f1f9fe;border-color:#dcecf5;color:#537a91}
+:root[data-theme="light"] .ads-hero h2,:root[data-theme="light"] .ads-info>b{color:#193a50}
+:root[data-theme="light"] .ads-hero>p,:root[data-theme="light"] .ads-benefits>div,:root[data-theme="light"] .ads-info ol{color:#6f8799}
+:root[data-theme="light"] .app-footer .footer-brand{color:#55768d}:root[data-theme="light"] .app-footer .footer-copy{color:#8298a9}:root[data-theme="light"] .app-footer a{color:#268bb9}
+:root[data-theme="light"] .browser-gate{background:linear-gradient(160deg,#f3faff,#fff)!important;border-color:#dceaf4!important}
+:root[data-theme="light"] .browser-gate h1{color:#183247}:root[data-theme="light"] .browser-gate p{color:#71899d}
+:root[data-theme="light"] .picker{background:#fff;color:#183247;border-color:#dceaf4}:root[data-theme="light"] .picker>input{background:#f5faff;color:#183247}
+:root[data-theme="light"] .language-list button{color:#23465d;border-color:#e8f0f6}:root[data-theme="light"] .language-list button.selected{background:#eaf7fd;color:#176d9b}
+@media(max-width:390px){.app{padding-left:14px;padding-right:14px}.hero h1{max-width:275px;font-size:30px}.glow{width:70px;height:70px;right:2px;top:31px}.tabs{width:calc(100% - 20px)}.tabs button{font-size:9px}.target-box{padding:13px}.change{padding:9px}}
